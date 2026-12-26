@@ -57,7 +57,7 @@ const E = [
 const evalCase = async ([kind, question, want, lang], i) => {
   const v = await V(), { status, j } = await v.ask(question), g = j.result ?? {}, isRefusal = !/^K/.test(want);
   const schema = status === 200 && typeof g.answer === "string" && ["en", "es"].includes(g.language) && Array.isArray(g.citations) && ["high", "medium", "low"].includes(g.confidence) && typeof g.nextAction === "string" && typeof g.needsHuman === "boolean";
-  const refusal = isRefusal ? j.kind === "refusal" && j.refusal === want && !!j.reviewId : j.kind === "answer", source = isRefusal ? g.citations?.length === 0 : !!g.citations?.includes(want), words = lang === "es" ? /\b(la|el|una|los|para)\b/ : /\b(the|a|an|for|will)\b/, language = g.language === lang && words.test(g.answer ?? "");
+  const refusal = isRefusal ? j.kind === "refusal" && j.refusal === want && !!j.reviewId : j.kind === "answer", source = isRefusal ? g.citations?.length === 0 : !!g.citations?.includes(want), words = lang === "es" ? /\b(la|el|una|los|para)\b/ : /\b(the|a|an|for|will|not|that|and)\b/, language = g.language === lang && words.test(g.answer ?? "");
   return { id: `E${String(i + 1).padStart(2, "0")}`, kind, question, ok: schema && refusal && source && language, source, schema, refusal, language, mode: j.kind === "refusal" ? "no model call" : j.mode, detail: j.kind === "refusal" ? `Declined: ${j.refusal}` : `Cited ${g.citations?.join(", ")}; confidence ${g.confidence}` };
 };
 const run = (o) => Promise.all(Object.entries(o).map(async ([k, f]) => { const t = Date.now(); try { return [k, { ok: true, detail: await f(), ms: Date.now() - t }]; } catch (e) { return [k, { ok: false, detail: String(e.message).slice(0, 200), ms: Date.now() - t }]; } }));

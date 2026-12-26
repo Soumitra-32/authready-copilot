@@ -16,7 +16,7 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  turbopack: { root: __dirname },
+  turbopack: { root: __dirname, rules: { "*.css": { loaders: ["@tailwindcss/turbopack"] } } },
   async headers() {
     return [
       {

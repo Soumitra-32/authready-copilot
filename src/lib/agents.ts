@@ -28,6 +28,10 @@ export function searchKnowledge(question: string, ctx: { payerId?: string; planT
     const overlap = Math.min(2, [...words].filter((w) => has(text, w)).length * 0.5);
     let score = matched.length * 2 + overlap;
     if (score >= 2) {
+      // A plan type named in the question outranks generic word matches.
+      const named = (["marketplace", "employer", "medicaid", "medicare"] as const).filter((p) => [p, ...(GLOSSARY[p] ?? [])].some((s) => has(q, norm(s))));
+      const covers = e.plans.some((p) => named.some((x) => norm(p).startsWith(x)));
+      if (named.length && e.plans.length) score += covers ? 3 : -3;
       if (ctx.payerId && e.payers.length) score += e.payers.includes(ctx.payerId) ? 1 : -1.5;
       if (ctx.planType && e.plans.length) score += e.plans.includes(ctx.planType) ? 0.5 : -0.5;
       if (ctx.stage && e.stages.includes(ctx.stage)) score += 0.5;
