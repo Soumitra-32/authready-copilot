@@ -9,7 +9,7 @@ export default function Page() { const passed = FEATURES.filter((f) => claimStat
   const slides = [
     { title: "The person at the authorization desk", body: <p>Prior authorization coordinators at Houston orthopedic clinics with 2 to 10 clinicians. They handle lumbar MRI requests for several insurers, between phone calls.</p> },
     { title: "They learn about the gap after the denial", body: <p>Payer rules differ and change. A missing therapy note is easy to overlook, and the patient waits while the clinic starts again.</p> },
-    { title: "Twelve steps, and evidence is the weak one", body: <p>Order, coverage, authorization check, evidence, clinician review, submission, deadline, decision, then approval, questions, denial or appeal. AuthReady covers the path from order to appeal.</p> },
+    { title: "Collecting evidence is the step this demo targets", body: <p>Order, coverage, authorization check, evidence, clinician review, submission, deadline, decision, then approval, questions, denial or appeal. AuthReady covers the path from order to appeal.</p> },
     { title: "Check the file the way the payer will", body: <p>AuthReady compares each request with the payer’s rule, names the missing document, keeps the decision clock and drafts the next message.</p> },
     { title: "Try it now", body: <ul className="space-y-1">{FEATURES.slice(0, 6).map((f) => <li key={f.id}><Link href={f.href} className="inline-flex min-h-[44px] items-center">{f.name}</Link></li>)}</ul> },
     { title: "The AI explains. It does not decide", body: <p>Code calculates readiness, risk and deadlines. Answers cite their source and pass automatic checks. Medical questions go to a clinician, who must write a reason for each decision.</p> },
