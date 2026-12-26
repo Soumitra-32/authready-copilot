@@ -1,5 +1,5 @@
 {
- "runAt": "2026-12-26T11:35:02.726Z",
+ "runAt": "2026-12-26T11:46:52.003Z",
  "target": "https://authready-copilot.vercel.app",
  "aiMode": "sample",
  "routes": [
@@ -98,47 +98,47 @@
   "F1": {
    "ok": true,
    "detail": "DEMO-1013 created as Draft, coverage active (simulated), authorization required",
-   "ms": 4736
+   "ms": 3486
   },
   "F2": {
    "ok": true,
    "detail": "Readiness 75, risk High, missing therapy notes. After the fix: 100, Low",
-   "ms": 6938
+   "ms": 4674
   },
   "F3": {
    "ok": true,
    "detail": "Cited K01, K02, confidence high, mode sample",
-   "ms": 4220
+   "ms": 4182
   },
   "F4": {
    "ok": true,
    "detail": "Declined and queued as RV-2",
-   "ms": 4252
+   "ms": 3461
   },
   "F5": {
    "ok": true,
    "detail": "2 days overdue under R1-STD, message prepared",
-   "ms": 5478
+   "ms": 3744
   },
   "F6": {
    "ok": true,
    "detail": "Clinician review to Ready to submit, and to Needs correction on correction; audit entry added",
-   "ms": 7428
+   "ms": 5471
   },
   "F7": {
    "ok": true,
    "detail": "Spanish status text, language button and text view are in the page code",
-   "ms": 2307
+   "ms": 1716
   },
   "F8": {
    "ok": true,
    "detail": "HTTP 403 and an access.denied audit entry",
-   "ms": 4815
+   "ms": 4360
   },
   "F9": {
    "ok": true,
    "detail": "Letter cites 4 documents; clinician approval moves the case to Appeal",
-   "ms": 8013
+   "ms": 5396
   }
  },
  "security": [
