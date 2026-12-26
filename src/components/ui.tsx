@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import type { AuthRequest } from "@/lib/types";
 import type { Check, Evaluation } from "@/lib/engine";
+import { Dial } from "./Dial";
 import { rule } from "@/data/rules";
 import { source } from "@/data/sources";
 
 export const day = (iso: string | null, es = false) => (iso ? new Date(iso).toLocaleDateString(es ? "es-US" : "en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "None");
-export function Head({ title, children }: { title: string; children?: ReactNode }) { return <div className="wrap pt-8 pb-5"><h1>{title}</h1>{children && <p className="mt-2 text-muted">{children}</p>}</div>; }
+export function Head({ title, children }: { title: string; children?: ReactNode }) { return <div className="relative mb-8 overflow-hidden bg-sky"><svg viewBox="0 0 420 200" aria-hidden className="absolute right-0 top-0 hidden h-full md:block"><circle cx="330" cy="150" r="130" fill="#7CCFC4" /><circle cx="205" cy="38" r="54" fill="#D3EC6A" /><circle cx="330" cy="150" r="66" fill="#0B5563" /></svg><div className="wrap relative pt-9 pb-8"><h1>{title}</h1>{children && <p className="mt-2 max-w-[56ch] text-ink">{children}</p>}</div></div>; }
 export function Problem({ text }: { text: string | null }) { return text ? <p role="alert" className="my-3 border-l-4 border-red bg-redwash p-3">{text}</p> : null; }
 export function Loading({ what = "Loading the demo" }: { what?: string }) { return <p role="status" className="wrap py-10 text-muted">{what}…</p>; }
 export function Badge({ status }: { status: string }) {
@@ -53,12 +54,11 @@ export function Checklist({ checks, title, meta, action, only }: { checks: Check
     </section>
   );
 }
-export function Score({ e }: { e: Pick<Evaluation, "readinessScore" | "denialRisk"> }) {
+export function Score({ e }: { e: Pick<Evaluation, "readinessScore" | "denialRisk" | "checks"> }) {
   return (
-    <dl className="grid grid-cols-2 border border-ink">
+    <div><div className="mx-auto max-w-[18rem] pb-4"><Dial checks={e.checks} score={e.readinessScore} risk={e.denialRisk} /></div><dl className="grid grid-cols-2 border border-ink">
       <div className="border-r border-ink p-3"><dt className="text-muted">Readiness</dt><dd className="text-[2rem] font-semibold leading-tight" data-testid="readiness">{e.readinessScore}<span className="text-base font-normal text-muted"> of 100</span></dd></div>
       <div className="p-3"><dt className="text-muted">Denial risk</dt><dd className={`text-[2rem] font-semibold leading-tight ${e.denialRisk === "High" ? "text-red" : ""}`} data-testid="risk">{e.denialRisk}</dd></div>
-      <p className="col-span-2 border-t border-line p-3 text-muted">Rule-based risk, not a statistical prediction. 100 minus 25 per blocker and 10 per warning.</p>
-    </dl>
+      </dl><p className="mt-2 text-muted">Rule-based risk, not a statistical prediction. 100 minus 25 per blocker and 10 per warning. Each arc is one check; a broken-off arc is a blocker.</p></div>
   );
 }
