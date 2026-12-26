@@ -1,2 +1,15 @@
+import Link from "next/link";
+import { QueueView } from "@/components/QueueView";
+import { Badge, Head } from "@/components/ui";
+import { PAYERS, RULES } from "@/data/rules";
+import { SOURCES } from "@/data/sources";
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin overview" };
-export default function Page() { return <div className="wrap py-10"><h1>Admin overview</h1><p className="mt-3">Queue, rules, sources, users and AI settings.</p></div>; }
+export default function Page() { const live = !!process.env.ANTHROPIC_API_KEY; return (<><Head title="Admin overview">Read-only and public. To make decisions, <Link href="/demo-admin">start the admin demo</Link>; changes stay in your own sandbox.</Head>
+  <div className="wrap grid gap-10 lg:grid-cols-[11rem_minmax(0,1fr)]"><nav aria-label="On this page" className="flex flex-wrap gap-x-5 self-start lg:flex-col">{["queue", "rules", "sources", "payers", "users", "ai"].map((x) => <a key={x} href={`#${x}`} className="flex min-h-[44px] items-center">{x === "ai" ? "AI settings" : x[0].toUpperCase() + x.slice(1)}</a>)}</nav>
+    <div className="min-w-0 space-y-10"><section id="queue"><h2 className="mb-2">Review queue</h2><QueueView /></section>
+      <section id="rules"><h2 className="mb-2">Rules ({RULES.length})</h2><table className="tbl stack"><thead><tr><th>ID</th><th>Rule</th><th>Severity</th><th>Status</th></tr></thead><tbody>{RULES.map((r) => <tr key={r.id}><td data-l="ID">{r.id}</td><td data-l="Rule"><span>{r.textEn}<br /><span lang="es" className="text-muted">{r.textEs}</span></span></td><td data-l="Severity">{r.severity}</td><td data-l="Status"><span><Badge status={r.verificationStatus} /></span></td></tr>)}</tbody></table></section>
+      <section id="sources"><h2 className="mb-2">Sources</h2><ul className="border-t border-ink">{SOURCES.map((s) => <li key={s.id} className="border-b border-line py-2"><a href={s.url}>{s.title}</a>, {s.publisher}. <Badge status={s.status} /></li>)}</ul></section>
+      <section id="payers"><h2 className="mb-2">Payers (fictional)</h2><table className="tbl stack"><thead><tr><th>Payer</th><th>Plan type</th><th>Authorization</th><th>Policy on file</th></tr></thead><tbody>{PAYERS.map((p) => <tr key={p.id}><td data-l="Payer">{p.name}</td><td data-l="Plan">{p.planType}</td><td data-l="Authorization">{p.authRequired ? "Required" : "Not required"}</td><td data-l="Policy">{p.policyKnown ? "Yes" : "No, needs verification"}</td></tr>)}</tbody></table></section>
+      <section id="users"><h2 className="mb-2">Users</h2><p>Sample coordinator (staff, English), sample bilingual coordinator (staff, Spanish) and sample clinician (clinician-admin, English). These are synthetic roles, not accounts.</p></section>
+      <section id="ai"><h2 className="mb-2">AI settings</h2><dl className="grid gap-x-5 gap-y-1 sm:grid-cols-[12rem_1fr]"><dt className="text-muted">Mode now</dt><dd>{live ? "Live AI" : "Sample answers. No API key is configured"}</dd><dt className="text-muted">Model when live</dt><dd>claude-haiku-5-5</dd><dt className="text-muted">Limits</dt><dd>1,000 input characters, 700 output tokens, 12 seconds, 8 live calls a minute per session and 60 per server instance</dd><dt className="text-muted">On failure</dt><dd>One retry with the errors, then the rule-based answer</dd></dl></section></div></div></>); }
