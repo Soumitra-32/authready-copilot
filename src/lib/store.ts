@@ -27,7 +27,14 @@ export const useLocal = () => useSyncExternalStore(subscribe, snap, () => EMPTY)
 
 export class ApiError extends Error { constructor(m: string, public status: number, public code: string) { super(m); } }
 type Json = Record<string, unknown>;
+let inFlight = 0;
+/** Drives the progress line at the top of the page while the server is working. */
+const working = (d: number) => { inFlight += d; document.documentElement.toggleAttribute("data-working", inFlight > 0); };
 export async function post<T = Json>(url: string, data: Json = {}): Promise<T> {
+  working(1);
+  try { return await postNow<T>(url, data); } finally { working(-1); }
+}
+async function postNow<T>(url: string, data: Json): Promise<T> {
   let r: Response;
   try { r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }); } catch { throw new ApiError("No connection to the server. Check your network and try again.", 0, "offline"); }
   const j = (await r.json().catch(() => ({ error: "The server sent an unreadable answer." }))) as Json;

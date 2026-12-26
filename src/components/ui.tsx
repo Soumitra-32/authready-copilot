@@ -6,7 +6,7 @@ import { rule } from "@/data/rules";
 import { source } from "@/data/sources";
 
 export const day = (iso: string | null, es = false) => (iso ? new Date(iso).toLocaleDateString(es ? "es-US" : "en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "None");
-export function Head({ title, children }: { title: string; children?: ReactNode }) { return <div className="relative mb-8 overflow-hidden bg-sky"><svg viewBox="0 0 420 200" aria-hidden className="absolute right-0 top-0 hidden h-full md:block"><circle cx="330" cy="150" r="130" fill="#7CCFC4" /><circle cx="205" cy="38" r="54" fill="#D3EC6A" /><circle cx="330" cy="150" r="66" fill="#0B5563" /></svg><div className="wrap relative pt-9 pb-8"><h1>{title}</h1>{children && <p className="mt-2 max-w-[56ch] text-ink">{children}</p>}</div></div>; }
+export function Head({ title, children }: { title: string; children?: ReactNode }) { return <div className="relative mb-8 overflow-hidden bg-sky"><svg viewBox="0 0 420 200" aria-hidden className="absolute right-0 top-0 hidden h-full md:block"><circle className="disc" cx="330" cy="150" r="130" fill="#7CCFC4" /><circle className="disc" style={{ animationDelay: "120ms" }} cx="205" cy="38" r="54" fill="#D3EC6A" /><circle className="disc" style={{ animationDelay: "220ms" }} cx="330" cy="150" r="66" fill="#0B5563" /></svg><div className="wrap relative pt-9 pb-8"><h1>{title}</h1>{children && <p className="mt-2 max-w-[56ch] text-ink">{children}</p>}</div></div>; }
 export function Problem({ text }: { text: string | null }) { return text ? <p role="alert" className="my-3 border-l-4 border-red bg-redwash p-3">{text}</p> : null; }
 export function Loading({ what = "Loading the demo" }: { what?: string }) { return <p role="status" className="wrap py-10 text-muted">{what}…</p>; }
 export function Badge({ status }: { status: string }) {
@@ -25,7 +25,7 @@ export function Clock({ q, compact }: { q: Pick<AuthRequest, "submittedAt" | "du
     <div className="min-w-0" suppressHydrationWarning>
       <div className={`font-semibold ${late || d < 1.5 ? "text-amber" : ""}`}>{late ? `Overdue by ${n}` : `${n} left`}</div>
       <div className="relative my-1 h-3 border border-ink" role="img" aria-label={late ? `Overdue by ${n}` : `${n} left`}>
-        <div className={`absolute inset-y-0 left-0 ${late || d < 1.5 ? "bg-[#e0a030]" : "bg-petrol"}`} style={{ width: `${Math.min(100, pct(now))}%` }} />
+        <div className={`bar-in absolute inset-y-0 left-0 ${late || d < 1.5 ? "bg-[#e0a030]" : "bg-petrol"}`} style={{ width: `${Math.min(100, pct(now))}%` }} />
         <div className="absolute -top-1 -bottom-1 w-[2px] bg-ink" style={{ left: `calc(${pct(b)}% - 1px)` }} />
       </div>
       {!compact && <div className="flex justify-between gap-3 text-muted"><span>Sent {day(q.submittedAt)}</span><span>Due {day(q.dueAt)}</span></div>}
@@ -42,7 +42,7 @@ export function Checklist({ checks, title, meta, action, only }: { checks: Check
       <ol>{checks.filter((c) => !only || only.includes(c.ruleId)).map((c) => {
         const r = rule(c.ruleId), s = source(r.sourceId), bad = c.state === "missing";
         return (
-          <li key={c.ruleId} className={`grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 border-b border-line px-3 py-2.5 last:border-b-0 ${bad ? "bg-redwash" : ""}`}>
+          <li key={c.ruleId} className={`row-in transition-colors duration-500 grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 border-b border-line px-3 py-2.5 last:border-b-0 ${bad ? "bg-redwash" : ""}`}>
             <span aria-hidden className={`mt-0.5 grid h-6 w-6 place-items-center border font-semibold leading-none ${bad ? "border-red bg-red text-white" : c.state === "met" ? "border-ink" : "border-muted text-muted"}`}>{MARK[c.state][0]}</span>
             <div className="min-w-0">
               <div className="flex flex-wrap justify-between gap-x-4"><span className="font-semibold">{c.label}</span><span className={bad ? "font-semibold text-red" : "text-muted"}>{MARK[c.state][1]}</span></div>
