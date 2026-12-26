@@ -1,0 +1,1 @@
+export default function Page() { return <div className="wrap py-10"><h1>Send the whole request the first time.</h1><p className="mt-3">AuthReady helps prior authorization staff at small orthopedic clinics to send complete, evidence-backed insurance requests the first time, with fewer preventable denials and less paperwork.</p></div>; }
