@@ -34,6 +34,7 @@
   .tbl { width: 100%; border-collapse: collapse; }
   .tbl th { text-align: left; font-weight: 600; color: var(--color-muted); border-bottom: 1px solid var(--color-ink); padding: .45rem .75rem .45rem 0; vertical-align: bottom; }
   .tbl td { border-bottom: 1px solid var(--color-line); padding: .55rem .75rem .55rem 0; vertical-align: top; }
+  .tbl th[scope="row"] { vertical-align: top; border-color: var(--color-line); padding-block: .55rem; }
   .tbl .num { text-align: right; }
   @media (max-width: 720px) {
     .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -20,7 +20,7 @@ export function seed(sandboxId: string, now = Date.now()): Sandbox {
   const requests: AuthRequest[] = [
     mk(1001, "Patient A. Rivera", "LONE", "Ready to submit"),
     mk(1002, "Patient B. Chen", "LONE", "Draft", { pt: false, therapyMentioned: true }),
-    mk(1003, "Patient C. Osei", "LONE", "Submitted", sub(-9)),
+    mk(1003, "Patient C. Osei", "LONE", "Submitted", sub(-9.4)),
     mk(1004, "Patient D. Haddad", "LONE", "Denied", { ...sub(-12), denialReason: "The file does not show 6 weeks of conservative care.", payerNote: "Simulated payer response: denied" }),
     mk(1005, "Patient E. Novak", "LONE", "Clinician review", { pt: false, therapyMentioned: false, redFlag: "progressive leg weakness" }),
     mk(1006, "Patient F. Silva", "BAYOU", "Checked", { coverageEnd: at(-5) }),

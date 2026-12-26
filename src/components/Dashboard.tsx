@@ -20,7 +20,7 @@ export function Dashboard() {
       {rows.length === 0 ? <p className="border border-line p-4">No requests in this group. Choose “All” to see every request.</p> : (
         <table className="tbl stack"><caption className="sr-only">Sample requests</caption><thead><tr><th>Request</th><th>Patient and payer</th><th>Status</th><th className="num">Readiness</th><th>Risk</th><th className="w-44">Decision clock</th><th>Next action</th></tr></thead>
           <tbody>{rows.map((q) => { const e = evalIn(state, q.id), [href, l] = link(q); return (
-            <tr key={q.id}><td data-l="Request"><Link href={href} className="inline-flex min-h-[44px] items-center font-semibold lg:min-h-0">{q.id}</Link></td><td data-l="Patient"><span>{q.patientAlias}<br /><span className="text-muted">{payer(q.payerId).name}</span></span></td><td data-l="Status">{q.status}</td><td data-l="Readiness" className="num">{q.readinessScore ?? "Not checked"}</td><td data-l="Risk"><Risk level={q.denialRisk} /></td><td data-l="Clock"><Clock q={q} compact /></td><td data-l="Next"><span>{nextAction(q, e)} <Link href={href}>{l}</Link></span></td></tr>); })}</tbody></table>)}
+            <tr key={q.id}><td data-l="Request"><Link href={href} className="inline-block py-2.5 font-semibold whitespace-nowrap -my-2.5">{q.id}</Link></td><td data-l="Patient"><span>{q.patientAlias}<br /><span className="text-muted">{payer(q.payerId).name}</span></span></td><td data-l="Status">{q.status}</td><td data-l="Readiness" className="num">{q.readinessScore ?? "Not checked"}</td><td data-l="Risk"><Risk level={q.denialRisk} /></td><td data-l="Clock"><Clock q={q} compact /></td><td data-l="Next"><span>{nextAction(q, e)} <Link href={href}>{l}</Link></span></td></tr>); })}</tbody></table>)}
     </div>
   );
 }
