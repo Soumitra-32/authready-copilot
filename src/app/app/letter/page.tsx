@@ -1,2 +1,4 @@
+import { LetterView } from "@/components/LetterView";
+import { Head } from "@/components/ui";
 export const metadata = { title: "Payer letter" };
-export default function Page() { return <div className="wrap py-10"><h1>Payer letter</h1><p className="mt-3">Appeal drafts linked to chart evidence.</p></div>; }
+export default async function Page({ searchParams }: { searchParams: Promise<{ id?: string | string[] }> }) { const { id } = await searchParams; return <><Head title="Payer letter">Draft an appeal that answers the stated reason and points to chart evidence.</Head><LetterView initial={typeof id === "string" ? id : "DEMO-1004"} /></>; }

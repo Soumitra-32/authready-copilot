@@ -1,2 +1,4 @@
+import { GuidanceView } from "@/components/GuidanceView";
+import { Head } from "@/components/ui";
 export const metadata = { title: "Policy guidance" };
-export default function Page() { return <div className="wrap py-10"><h1>Policy guidance</h1><p className="mt-3">Short answers with numbered citations.</p></div>; }
+export default function Page() { return <><Head title="Policy guidance">Ask which rule applies. Answers show their sources, and questions that need a clinician go to one.</Head><GuidanceView /></>; }
